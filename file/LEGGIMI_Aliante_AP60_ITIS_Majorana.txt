@@ -1,0 +1,672 @@
+ALIANTE PLANANTE AP-60 "ITIS MAJORANA" - APERTURA 591 mm - v1.2
+KIT DI STAMPA PER PRUSA i3 MK3S - prof. ing. B. Raucci
+=====================================================================
+ITIS "E. Majorana" - Laboratorio di Costruzioni Aeronautiche
+10/12/2026 (v1.1 del 05/12/2026, v1 del 04/12/2026)
+
+NOVITA' DELLA VERSIONE 1.2
+--------------------------
+Due modifiche, entrambe nei pezzi del piatto 2 e del piatto 3:
+ - PIOLI: a 4 mm da ciascuna estremita' c'e' una gola larga 2.4 mm e
+   profonda 0.6 mm, con fianchi a 45 gradi, in cui va l'occhiello
+   dell'elastico: l'elastico non scivola piu' verso la punta del piolo.
+   La gola non indebolisce il piolo: l'elastico tira proprio li', dove il
+   momento flettente e' nullo; il momento massimo resta all'uscita dalla
+   fusoliera, sulla sezione piena, e il braccio scende da circa 18 a
+   14 mm. Nella gola resta solo il taglio (meno di 2 MPa con 8 N).
+ - DERIVA: la diagonale del telaio si fermava a 4.3-4.5 mm dal contorno
+   alle due estremita' e si reggeva solo sul traverso, come una mensola.
+   Ora va da nodo a nodo: dalla fascia di base, sopra il bordo d'attacco
+   dello stabilizzatore, allo spigolo fra bordo superiore e bordo
+   d'uscita; anche il traverso va da un bordo all'altro. Il telaio ha
+   quattro vani chiusi e ogni asta lavora a sforzo normale fra due nodi.
+Masse: pioli -0.03 g ciascuno, deriva +0.06 g; il baricentro si sposta
+di circa 0.2 mm (lo assorbe la plastilina del centraggio). Nuovi G-code
+dei piatti 2 e 3; i piatti 1 e 4 sono identici alla v1.1. Figura delle
+modifiche: AP60_modifiche_v1.2.png.
+
+NOVITA' DELLA VERSIONE 1.1
+--------------------------
+Aggiunta la DIMA DI CODA (piatto 4): un attrezzo di montaggio che tiene
+in squadra stabilizzatore e deriva mentre la colla fa presa (paragrafo
+10, passi 11-14). Nessun pezzo dell'aliante e' cambiato: i piatti 1-3,
+con i loro 3MF e G-code, sono identici alla v1.
+Aggiunti anche i due STL dell'aliante montato (cartella STL_assieme),
+utili solo per la visualizzazione.
+
+0. IN SINTESI
+-------------
+Aliante da volo libero (senza radiocomando), lanciato a mano all'aperto.
+Tutta la struttura e' in PLA e si stampa in 3 piatti (6 h 18 min, 57.2 g
+di filamento compresi skirt e spessori di regolazione); un quarto piatto,
+facoltativo, contiene la dima di coda per il montaggio. Servono inoltre:
+carta velina (o un film che non richieda calore) per il rivestimento,
+cianoacrilato, due elastici e circa 16.5 g di zavorra.
+
+  Apertura proiettata           591.3 mm (3 tronchi da 200 mm)
+  Superficie alare              5.50 dm^2   Allungamento AR = 6.45
+  Corda media aerodinamica      92.4 mm
+  Profilo                       PC-8, piano-convesso 8% (ventre piano)
+  Diedro dei tronchi esterni    12 gradi (poliedrico)
+  Stabilizzatore                200 x 55 mm, 1.09 dm^2, V_h = 0.58
+  Deriva                        36 cm^2, V_v = 0.028
+  Decalage                      3.5 gradi
+  Baricentro                    152 mm dalla punta del muso
+                                (39 mm dietro il bordo d'attacco di
+                                radice = 40% della MAC)
+  Massa in volo                 circa 79 g (55.8 g di pezzi stampati)
+  Carico alare                  14.4 g/dm^2
+  Velocita' di volo             5.4 m/s (C_L = 0.8); Re = 27 000-36 000
+  Efficienza / discesa (stima)  9-11 / 0.5-0.65 m/s
+
+Notazione: C_L portanza, C_D resistenza, AR allungamento, W peso.
+Assi di montaggio: X dalla punta del muso verso la coda, Y verso destra,
+Z verso l'alto; Z = 0 sul dorso della trave di coda (piano d'appoggio
+dello stabilizzatore).
+
+1. SCELTE DI PROGETTO
+---------------------
+1.1 Vincoli
+ - Piano della MK3S 250 x 210 x 210 mm: nessun pezzo supera 240 mm.
+ - Materiali: solo PLA e film di rivestimento (niente carbonio, niente
+   legno), quindi longherone e trave di coda sono stampati.
+ - Lancio a mano all'aperto: la struttura deve sopportare un lancio
+   energico (12 m/s) e gli atterraggi sull'erba.
+
+1.2 Ala a ventre piano: ogni tronco e' un solo pezzo
+Con il ventre piano ogni elemento dell'ala (centine, semicentine, anima
+del longherone, bordi) e' una parete verticale appoggiata sul piatto e
+alta quanto il profilo in quel punto. La struttura si stampa quindi
+intera, senza supporti, con le centine gia' allineate: non serve la dima
+di montaggio e non si introducono svergolamenti. E' la stessa struttura a
+centine e longherone dell'ala monolongherone fatta in classe, ma
+"montata" dalla stampante.
+Unico sbalzo: la soletta superiore del longherone, larga 4 mm su
+un'anima di 0.9 mm, e' raccordata a 45 gradi (come nella v2 dell'ala
+monolongherone), quindi cresce di 0.2 mm per strato.
+
+1.3 Fusoliera: tavoletta anteriore + trave di coda tubolare
+La prima versione aveva una fusoliera interamente a tavoletta (5 mm, due
+pezzi, deriva incorporata). Pesata dal G-code, la parte posteriore era
+11.7 g a 205 mm dietro il baricentro, lo stabilizzatore 2.8 g a 275 mm:
+servivano 36 g di zavorra nel muso (massa in volo 106 g, 19 g/dm^2).
+Lezione: ogni grammo in coda "costa" in zavorra
+            m_z = m_coda * (x_coda - x_G)/(x_G - x_z)
+Con i bracci di questo modello ogni grammo in coda richiede 2-3 g di
+piombo nel muso, quindi la massa in volo cresce di 3-4 g. Correzioni
+adottate:
+ - trave di coda tubolare a parete singola (0.5 mm), sezione chiusa a
+   trapezio rovesciato: 5.4 g, e a parita' di massa molto piu' rigida a
+   flessione laterale e a torsione di una tavoletta;
+ - stabilizzatore e deriva a telaio di pareti sottili (0.8-1.2 mm),
+   piu' rigidi fuori dal piano e piu' leggeri;
+ - muso allungato di 25 mm: il braccio della zavorra passa da 88 a
+   109 mm.
+Risultato: zavorra 16.5 g, massa in volo 79 g, 14.4 g/dm^2.
+
+2. GEOMETRIA (quote in mm)
+--------------------------
+Ala
+  Tronco centrale       200 x 100, rettangolare
+  Tronchi esterni       200 di lunghezza, corda 100 -> 75 (rastremazione
+                        0.75), longherone rettilineo al 30% della corda
+                        (il bordo d'attacco arretra di 7.5 all'estremita')
+  Diedro                12 gradi per lato: l'estremita' si alza di
+                        200 sin 12 = 41.6 sopra il piano del tronco centrale
+  Centine               ogni 50 (spessore 1.0; di giunzione 1.6);
+                        semicentine (dal b.a. al longherone) a meta' passo;
+                        alleggerimenti a rombo con lati a 45 gradi;
+                        piede 2.0 x 0.4 per l'aderenza e l'incollaggio
+  Bordo d'attacco       pieno per il 3% della corda
+  Bordo d'uscita        pieno per il 6% della corda, spessore finale 0.6
+  Longherone            doppio T alto quanto il profilo al 30% (8.0 nel
+                        tronco centrale, 8.0 -> 6.0 negli esterni);
+                        anima 0.9; solette 4.0 x 1.0 nel tronco centrale,
+                        3.0 x 0.8 -> 2.0 x 0.8 negli esterni
+  Tasche delle baionette  lunghe 32, luce 2.7, fondo sulla soletta
+                        inferiore, aperte in alto
+  Baionette             piastra a V 2.4 x 6.5, bracci 30, angolo 12 gradi
+Fusoliera
+  Pezzo anteriore       tavoletta da 4 mm, X 1.6-239; muso, finestra
+                        della zavorra (976 mm^2, baricentro a X = 43),
+                        sella, fori dei pioli, linguetta (X 216-239,
+                        alta 9.7) che entra nella trave di coda
+  Trave di coda         X 218-454; dorso piano largo 10, ventre 4.6 -> 4.0,
+                        altezza 12 -> 8; primi 25 mm a sezione costante
+                        (sede della linguetta); pareti 0.5, dorso e
+                        ventre 0.6
+  Sella                 104 x 14, piano d'appoggio dell'ala inclinato di
+                        3.5 gradi (bordo d'attacco piu' alto)
+  Pioli                 3.4 x 3.4 x 40; fori a rombo da 3.8 (nessuno
+                        sbalzo in stampa): anteriore a X = 105, posteriore
+                        a X = 225, attraverso trave e linguetta; gola per
+                        l'elastico a 4 mm dalle estremita' (2.4 x 0.6,
+                        fianchi a 45 gradi)
+Impennaggi
+  Stabilizzatore        200 x 55, b.a. a X = 397, incollato sul dorso
+                        della trave (b.u. a 2 mm dalla fine della trave)
+  Deriva                corda alla radice 78, all'estremita' 38, altezza 62;
+                        poggia sulla trave per 23 mm e poi sulla piastra
+                        centrale dello stabilizzatore (gradino di 0.8);
+                        telaio con diagonale e traverso da nodo a nodo
+Posizioni
+  Bordo d'attacco di radice   X = 113
+  Baricentro                  X = 152 (39 dietro il b.a. di radice)
+  Braccio di coda l_t         272 (c.a. dell'ala -> c.a. dello stabilizzatore)
+  Lunghezza totale            454
+
+3. IL PROFILO PC-8
+------------------
+Definizione (c corda, t = 0.08):
+  y_t(x) = 5 t c [0.2969 sqrt(x/c) - 0.1260 (x/c) - 0.3516 (x/c)^2
+                  + 0.2843 (x/c)^3 - 0.1015 (x/c)^4]   (semispessore NACA 00xx)
+  dorso  y_d(x) = 2 y_t(x)        ventre  y_v(x) = 0
+con spessore minimo di 0.6 mm al bordo d'uscita e spigolo inferiore del
+bordo d'attacco raccordato con R 0.8.
+
+Proprieta' (dimostrazione)
+ a) Spessore massimo. y_t e' massimo dove y_t'(x) = 0: risolvendo si trova
+    x = 0.2998 c, con f_max = 0.10003, quindi y_d,max = 10 t c f_max =
+    1.0003 t c. Lo spessore e' t c = 8.0 mm al 30% della corda: li' si
+    mette il longherone, che risulta alto quanto il profilo.
+ b) Curvatura media. La linea media e' y_c = (y_d + y_v)/2 = y_t: freccia
+    massima t/2 = 4% al 30%. E' un profilo molto curvo, adatto a volare a
+    C_L 0.7-0.9.
+ c) Convessita'. Con u = x/c:
+      y_t''/(5t/c) = -0.0742 u^(-3/2) - 0.7032 + 1.7058 u - 1.218 u^2
+    il cui massimo su (0, 1] vale -0.221 (a u = 0.78): y_t'' < 0 ovunque,
+    il dorso e' concavo verso il basso e la sezione, chiusa dal ventre
+    rettilineo, e' convessa. Per due sezioni convesse
+    simili P0 e P1 poste su piani paralleli, la sezione intermedia
+    dell'inviluppo convesso e' (1-s)P0 + sP1 (somma di Minkowski):
+    l'istruzione hull() di OpenSCAD genera cosi' esattamente il tronco
+    rastremato a variazione lineare di corda.
+
+Perche' l'8%. Efficienza massima del profilo (C_l/C_d), stima NeuralFoil
+(rete neurale addestrata su XFOIL). n_crit = 9 corrisponde ad aria calma
+e superficie liscia, n_crit = 5 ad aria turbolenta e rivestimento non
+perfettamente teso (il caso reale di un modello con centine):
+                 Re 27 000        Re 36 000
+               n=9    n=5       n=9    n=5
+  PC-7         16.2   26.0      25.4   31.4
+  PC-8         12.2   24.9      21.9   31.0     <- scelto
+  PC-9         10.2   23.2      16.5   30.3
+  PC-10         8.5   20.8      12.9   29.1
+  NACA 4409    10.8   24.4      25.0   32.2
+  NACA 4412     5.4   14.4       7.6   24.9
+Ai bassi numeri di Reynolds i profili sottili rendono di piu'. Il PC-8
+e' il compromesso fra efficienza e altezza del longherone: l'anima
+alta 8 mm e' necessaria con il PLA, che e' circa tre volte meno rigido
+del legno di abete. Il NACA 4412 (usato per l'ala didattica) qui
+renderebbe la meta'. Esempio pratico: a Re 27 000 in aria calma il 4412
+ha efficienza 5.4 contro 12.2: a parita' di portanza resiste piu' del
+doppio, perche' lo strato limite laminare si stacca sul dorso, molto
+curvo dopo il massimo spessore, e non riesce a riattaccarsi.
+
+4. AERODINAMICA E PRESTAZIONI
+-----------------------------
+Pianta (y apertura proiettata, s lungo il tronco):
+  S = 2 integrale c ds = 5.50 dm^2 (proiettata 5.42)
+  c_media aerodinamica = (2/S) integrale c^2 ds = 92.4 mm,
+  b.a. della MAC 2.3 mm dietro il b.a. di radice, a 141 mm dall'asse
+  AR = b^2/S_proiettata = 591.3^2/54 240 = 6.45
+Pendenza della retta di portanza (Helmbold, ala ad allungamento finito):
+  a = a0 AR / [2 + sqrt(AR^2/k^2 + 4)],  a0 = 0.95 * 2 pi,  k = a0/(2 pi)
+  ala:  a_w = 4.24 /rad       stabilizzatore (AR 3.72): a_t = 3.19 /rad
+Polare dell'aliante:
+  C_D = C_d,profilo(C_L, Re) + C_D,par + C_L^2/(pi e AR)
+  con e = 0.85 e C_D,par = 0.012 (fusoliera, impennaggi, pioli, elastici)
+Equilibrio in volo librato: L = W cos(gamma) ~ W, quindi
+  V = sqrt(2 W/(rho S C_L)),   velocita' di discesa w = V C_D/C_L
+Risultati (m = 79 g, W/S = 14.1 N/m^2):
+  C_L = 0.8: V = 5.4 m/s; Re = 36 000 alla radice, 27 000 all'estremita'
+  n_crit = 5: E_max = 10.7 a V = 6.2 m/s; w_min = 0.51 m/s a 4.9 m/s
+  n_crit = 9: E_max =  8.8 a V = 6.5 m/s; w_min = 0.65 m/s a 5.2 m/s
+Esempio pratico (lancio): con un lancio a 10 m/s il modello converte in
+quota l'eccesso di energia cinetica, h = eta (V0^2 - V^2)/(2 g); con
+eta = 0.6: h = 0.6 (100 - 29)/19.6 = 2.2 m, che si aggiungono ai circa
+1.8 m del punto di rilascio. Da 4 m, con w = 0.6 m/s, il volo dura 6-7 s
+e copre 35-40 m. Sono ordini di grandezza: la prova in volo dira'
+quanto sono realistici.
+
+5. STABILITA' E CENTRAGGIO TEORICO
+----------------------------------
+5.1 Punto neutro (dimostrazione)
+Momento di beccheggio rispetto al baricentro G (h = x_G/c_ma):
+  C_m,G = C_m0 + C_L,w (h - h_ca) - eta V_h C_L,t
+  C_L,t = a_t (alfa_w - eps - i_w + i_t),   eps = eps0 + (d eps/d alfa) alfa_w
+Derivando rispetto all'incidenza:
+  dC_m/d alfa = a_w (h - h_ca) - eta V_h a_t (1 - d eps/d alfa)
+Il punto neutro e' la posizione di G per cui dC_m/d alfa = 0:
+  h_n = h_ca + eta V_h (a_t/a_w)(1 - d eps/d alfa) - Delta h_fus
+Dati: h_ca = 0.25; V_h = S_t l_t/(S c_ma) = 0.576; eta = 0.9;
+d eps/d alfa = 0.384 (formula DATCOM con allungamento, rastremazione e
+posizione della coda); Delta h_fus = 0.02 (stima, effetto della fusoliera):
+  h_n = 0.25 + 0.9 * 0.576 * (3.19/4.24) * (1 - 0.384) - 0.02 = 0.470
+cioe' 43.4 mm dietro il b.a. della MAC, X = 158.7 mm dal muso.
+5.2 Baricentro: h = 0.40, X_G = 152 mm, margine statico 0.07 (6.5 mm).
+Il baricentro deve stare davanti al punto neutro: un aumento di incidenza
+genera allora un momento picchiante che riporta il modello in assetto.
+5.3 Decalage (calettamento relativo ala-stabilizzatore)
+Equilibrio alla traslazione e alla rotazione con C_L = 0.8:
+  C_L,w + eta (S_t/S) C_L,t = C_L
+  C_m0 + C_L,w (h - 0.25) - eta (S_t/S)(l_G/c_ma) C_L,t = 0
+con C_m0 = -0.067 (profilo PC-8) e l_G = 259 mm (da G al c.a. dello
+stabilizzatore): C_L,w = 0.783, C_L,t = 0.097. Allora
+  alfa_w = alfa_0 + C_L,w/a_w = -1.3 + 10.58 = 9.28 gradi  (dal ventre)
+  eps    = (d eps/d alfa) C_L,w/a_w = 4.06 gradi
+  alfa_t = C_L,t/a_t = 1.75 gradi
+  decalage = alfa_w - alfa_t - eps = 3.47 gradi  ->  3.5 gradi
+Sensibilita': ogni millimetro di spostamento del baricentro richiede circa
+0.32 gradi di decalage (5 mm in avanti -> 5.1 gradi; 5 mm indietro -> 1.9).
+Per questo il centraggio si regola in volo con gli spessori (paragrafo 13).
+5.4 Stabilita' a spirale e scelta del diedro
+Senza timone il modello deve uscire da solo da una virata. Il modo a
+spirale e' stabile se E = C_l,beta C_n,r - C_n,beta C_l,r > 0.
+Strisce elementari (distribuzione di Schrenk):
+  C_l,beta = -(2/(S b)) integrale a_w Gamma(y) c(y) y dy   (+ deriva)
+  C_l,r    =  (8/(S b^2)) integrale c c_l y^2 dy = 0.223
+  C_n,beta = eta a_v V_v - 0.005 = 0.051     (a_v = 2.2/rad)
+  C_n,r    = -2 eta a_v V_v (l_v/b) - C_D0/4 - 0.02 C_L^2 = -0.070
+   Gamma   diedro equivalente   C_l,beta     E
+     8          7.0            -0.125     -0.0027  (spirale divergente)
+    10          8.7            -0.154     -0.0006
+    11          9.6            -0.169     +0.0004
+    12         10.4            -0.184     +0.0014  <- adottato
+    14         12.1            -0.212     +0.0034
+Esempio pratico: in una virata l'ala esterna va piu' veloce e porta di
+piu' (C_l,r), quindi l'inclinazione tenderebbe ad aumentare. Il diedro fa
+scivolare il modello verso l'ala bassa, e la scivolata, attraverso
+C_l,beta, lo raddrizza. Con 12 gradi prevale il secondo effetto. Il
+diedro concentrato nei tronchi esterni (poliedrico) da' lo stesso effetto
+di un diedro uniforme di 10.4 gradi, perche' C_l,beta pesa ogni striscia
+con il braccio y.
+
+6. STRUTTURE
+------------
+6.1 Carichi. Lancio a 12 m/s con C_L = 1.0:
+  L_lim = 0.5 * 1.225 * 12^2 * 0.055 * 1.0 = 4.85 N  (n = 6.3)
+  coefficiente di sicurezza 1.5 -> L_ult = 7.28 N
+Ripartizione in apertura: Schrenk (media fra pianta ed ellisse di pari area).
+Momento flettente M(y0) = integrale da y0 a b/2 di q(y)(y - y0) dy:
+  M(0) = 485 N mm   M(100, giunto) = 193 N mm   M(197) = 41 N mm
+6.2 Longherone (doppio T, raccordo a 45 gradi; sezione integrata per strisce)
+                                   J [mm^4]  W_min [mm^3]  sigma [MPa]
+  tronco centrale, mezzeria          127.8       29.2         16.6
+  giunto, lato centrale              127.8       29.2          6.6
+  giunto, radice tronco esterno       90.3       21.2          9.1
+  meta' tronco esterno                54.0       14.7          2.8
+Le linee di estrusione corrono lungo l'apertura (tronchi stampati con
+l'apertura lungo X), cioe' nella direzione dello sforzo: per il PLA cosi'
+stampato la resistenza a trazione e' circa 40-50 MPa, quindi il
+coefficiente di sicurezza sul carico ultimo e' almeno 2.4.
+Freccia d'estremita' (solo longherone, E = 3000 MPa, J variabile):
+3.1 mm a 1 g, 29.5 mm al carico ultimo; il rivestimento e i bordi la
+riducono.
+Momenti d'inerzia del second'ordine ed effetto di scala: a parita' di
+forma J cresce con la quarta potenza delle dimensioni. Un longherone
+alto 6 mm invece di 8 avrebbe J = 127.8 * 0.75^4 = 40 mm^4: tre volte meno.
+6.3 Baionette (2.4 x 6.5): W = 2.4 * 6.5^2/6 = 16.9 mm^3,
+sigma = 193/16.9 = 11.4 MPa. Sono stampate in piano: la flessione e' nel
+piano dei cordoni, che seguono il contorno della V.
+6.4 Trave di coda. Carico: stabilizzatore a C_L = 0.8 a 12 m/s (x 1.5) e
+inerzia della coda (7 g) con decelerazione di 10 g all'atterraggio:
+M = 295 N mm all'uscita della linguetta. Sezione 10/4.6/12, pareti 0.5:
+A = 19.8 mm^2, J = 376 mm^4, W = 54.7 mm^3, sigma = 5.4 MPa.
+Linguetta (4 x 9.7, stampata in piano): sigma = 4.7 MPa.
+
+7. MASSE E BARICENTRO
+---------------------
+Masse dai G-code (filamento estruso per oggetto, PLA 1.24 g/cm^3);
+baricentri dai cordoni di estrusione, riportati in coordinate di montaggio.
+  pezzo                                m [g]    X_G [mm]
+  Tronco alare centrale                11.56     149
+  Tronco alare sinistro                 8.27     150
+  Tronco alare destro                   8.17     151
+  Baionette (2)                         2.25     143
+  Sella                                 2.54     163
+  Pioli (2)                             1.03     105 / 225
+  Fusoliera anteriore                  12.66     126
+  Trave di coda                         5.38     331
+  Stabilizzatore                        2.24     423
+  Deriva                                1.45     416
+  Squadrette (2)                        0.29     400
+  Rivestimento ala (stima)              3.5      158
+  Rivestimento impennaggi (stima)       0.5      420
+  Cianoacrilato (stima)                 1.5      150
+  Elastici (stima)                      1.4      163
+  TOTALE senza zavorra                 62.7      180.8
+Zavorra nella finestra del muso (baricentro della finestra X = 43.3):
+  m_z = 62.7 * (180.8 - 152.2)/(152.2 - 43.3) = 16.5 g
+Massa in volo 79.2 g; carico alare 14.4 g/dm^2. Le stime (rivestimento,
+colla) valgono circa 7 g: la zavorra reale si determina con la bilancia
+del baricentro (paragrafo 12).
+
+8. STAMPA
+---------
+Stampante: Original Prusa i3 MK3S (piano 250 x 210 mm).
+Ipotesi non verificate: ugello 0.4 mm e filamento PLA.
+G-code generati con PrusaSlicer 2.7.2 dai profili ufficiali Prusa:
+  stampante: Original Prusa i3 MK3S & MK3S+
+  stampa:    0.20mm QUALITY @MK3 (2 perimetri con generatore Arachne,
+             riempimento giroide 15%)
+  filamento: Generic PLA (ugello 215/210 C, piano 60 C)
+  modifiche: 1 giro di skirt, nessun brim, nessun supporto;
+             riempimento 100% (impostazione per oggetto) per baionette,
+             pioli, squadrette e spessori.
+Ogni G-code e' stato generato direttamente dal 3MF corrispondente: aprendo
+il 3MF in PrusaSlicer si ritrovano disposizione e impostazioni.
+
+  Piatto 1 - Tronchi esterni         2 h 05 min   16.6 g   40 strati
+    Tronco sinistro  X 25-225, Y 6-105
+    Tronco destro    X 25-225, Y 104-204 (incastrato al rovescio)
+  Piatto 2 - Tronco centrale e impennaggi   2 h 17 min   19.8 g   40 strati
+    Tronco centrale  X 25-225, Y 4-104
+    Stabilizzatore   X 25-225, Y 110-165
+    Sella            X 12-116, Y 172-186
+    Baionette (2)    X 122-181, Y 171-183 e 189-201
+    Pioli (2)        X 188-228, Y 176-178 e 185-187
+  Piatto 3 - Fusoliera e deriva      1 h 56 min   20.8 g   60 strati
+    Fusoliera anteriore  X 7-244, Y 9-38
+    Trave di coda        X 7-243, Y 45-55 (capovolta: dorso sul piatto)
+    Deriva               X 20-97, Y 64-126
+    Squadrette (2), spessori 0.6 (2) e 1.0 (2)
+Totale: 6 h 18 min, 57.2 g di PLA.
+  Piatto 4 - Dima di coda (attrezzo, facoltativo)   2 h 01 min   17.9 g
+    stampata con la battuta sul piatto: X 22-228, Y 77-133, alta 55 mm
+    (275 strati); stesse impostazioni degli altri piatti.
+
+Orientamento
+ - Tronchi alari: ventre sul piatto, apertura lungo X. Le centine sono
+   pareti alte fino a 8 mm e spesse 1.0: il piede da 2.0 mm le tiene
+   attaccate al piatto.
+ - Trave di coda capovolta: il dorso piano (largo 10) e' sul piatto, le
+   pareti salgono inclinate verso l'interno (nessuno sbalzo) e il ventre
+   (largo 4.6) chiude in alto con un ponte cortissimo.
+ - Fusoliera anteriore distesa sul fianco destro: la scritta ITIS
+   MAJORANA e' in rilievo (0.6 mm) sul fianco sinistro, in alto.
+ - Deriva distesa; la fascia di base (3.0) sporge verso il fianco
+   sinistro.
+
+9. MATERIALI DA PROCURARE
+-------------------------
+ - Carta velina (circa 2 fogli 50 x 70 cm), colla stick o colla vinilica
+   diluita 1:1 con acqua, spruzzino per acqua (paragrafo 11).
+ - Cianoacrilato, preferibilmente in gel, e attivatore (facoltativo).
+ - 2 elastici da ufficio (diametro 50-70 mm).
+ - Zavorra: circa 17 g di pallini di piombo da pesca (oppure dadi e
+   rondelle d'acciaio, che a parita' di massa occupano il 45% di volume
+   in piu'), colla vinilica o epossidica, nastro adesivo; plastilina per
+   le piccole correzioni.
+ - Carta abrasiva fine (240-400), cutter, spilli, una tavola piana.
+ - Squadra, righello, bilancia da cucina (risoluzione 1 g o meglio).
+
+10. MONTAGGIO
+-------------
+A. Preparazione
+ 1) Staccare i pezzi flettendo la lamiera, non facendo leva sui pezzi;
+    togliere lo skirt.
+ 2) Provare a secco le baionette nelle tasche: devono scorrere con un
+    leggero attrito (luce 2.7 su 2.4). Se sono forzate, passare la
+    baionetta sulla carta abrasiva.
+ 3) Provare a secco la linguetta della fusoliera anteriore nella trave di
+    coda, con il dorso piano della trave in alto, dalla stessa parte della
+    sella. La posizione giusta e' quella in cui il piolo posteriore passa
+    nei fori della trave e della linguetta: la linguetta entra per 21 mm
+    e fra la trave e il gradino resta una luce di circa 2 mm (voluta).
+    Se la linguetta e' forzata, carteggiarne il bordo inferiore.
+
+B. Ala
+ 4) Appoggiare il tronco centrale sulla tavola. Incollare una baionetta
+    nella tasca di un'estremita' (meta' baionetta dentro, braccio
+    inclinato verso l'alto). Il braccio esterno deve sporgere salendo di
+    12 gradi.
+ 5) Mettere una goccia di cianoacrilato in gel sulle due centine di
+    giunzione e calare il tronco esterno sul braccio della baionetta (la
+    tasca e' aperta in alto). Le centine di giunzione stampate inclinate
+    di 12 gradi combaciano da sole quando il tronco e' al diedro giusto.
+ 6) Prima che la colla faccia presa: con il tronco centrale sulla tavola,
+    il ventre dell'estremita' deve stare a 41.6 mm (+-1) dalla tavola e il
+    bordo d'uscita deve apparire rettilineo visto dall'alto.
+ 7) Ripetere dall'altra parte; le due estremita' devono avere la stessa
+    altezza (differenza al massimo 1 mm).
+
+C. Fusoliera
+ 8) Inserire la linguetta nella trave e infilare il piolo posteriore
+    (ruotato di 45 gradi: i fori sono a rombo) attraverso trave e
+    linguetta: e' il piolo a fissare la posizione. Controllare dall'alto
+    che la trave sia allineata alla tavoletta, poi incollare la linguetta
+    facendo penetrare il cianoacrilato fluido nel giunto.
+ 9) Incollare il piolo anteriore; i due pioli (lunghi 40) vanno centrati,
+    20 mm per parte rispetto al piano di simmetria.
+10) Incollare la sella sul bordo superiore rettilineo della fusoliera
+    (le guance a cavallo della tavoletta): il piano della sella stabilisce
+    il calettamento dell'ala, quindi deve appoggiare per tutta la
+    lunghezza.
+
+D. Impennaggi, con la dima di coda (piatto 4)
+Gli impennaggi non hanno incastri: si incollano di testa con il
+cianoacrilato. La dima ne fissa la posizione mentre la colla fa presa.
+11) Appoggiare la fusoliera sul tavolo con il ventre rettilineo sotto
+    l'ala e mettere la coda nella culla della dima, che ha il fondo allo
+    stesso livello. La trave si incunea sulle pareti inclinate della
+    culla e resta centrata e dritta; la fusoliera sta in piedi da sola.
+12) Stabilizzatore: posarlo sul dorso della trave, con la piastra
+    centrale sul dorso e le pareti del telaio verso l'alto, fra i due
+    riscontri laterali (gioco 0.3 mm per parte). Farlo scorrere verso
+    coda finche' il bordo d'uscita tocca la battuta: cosi' e' a 2 mm
+    dalla fine della trave, centrato e perpendicolare all'asse.
+    Incollare con poco cianoacrilato in gel sulla sola piastra centrale.
+13) Deriva: infilarla nella forcella DA DAVANTI, sollevandola appena, e
+    farla scorrere verso coda finche' il bordo d'uscita tocca la battuta.
+    La fascia di base, spessa 3 mm, passa sotto le guance, che iniziano
+    6 mm sopra la trave. La forcella tiene la deriva verticale e in
+    mezzeria (gioco 0.15 mm per lato). Incollare la base sulla trave
+    (primi 23 mm) e sulla piastra centrale, poi le due squadrette,
+    una per lato (la dima non le ostacola).
+14) Dopo qualche minuto togliere la dima facendola scorrere verso coda.
+    Perche' la colla non incolli anche la dima: poca colla, lontano dai
+    bordi d'uscita, e un giro di nastro adesivo trasparente sulla
+    battuta e sulle guance (il cianoacrilato non attacca sul nastro).
+Senza dima si fanno i controlli a mano: estremita' dello stabilizzatore
+equidistanti dalla punta del muso (+-1 mm), stabilizzatore parallelo al
+tronco centrale dell'ala visto da dietro, deriva a squadra.
+
+11. RIVESTIMENTO
+----------------
+Il PLA rammollisce gia' verso i 55-60 C. Il ferro da rivestimento
+(110-150 C) e l'aria calda deformano centine e longherone. Per questo:
+ - Rivestimento consigliato: carta velina. Si stende la colla (stick o
+   vinilica diluita) su bordo d'attacco, bordo d'uscita, longherone,
+   centine e centine di giunzione; si appoggia la carta, si distende con
+   le dita e, una volta asciutta, si rifila con il cutter. Prima il
+   ventre, poi il dorso. Ogni tronco va rivestito separatamente.
+   Il dorso va rivestito in strisce: una dal b.a. al longherone e una dal
+   longherone al b.u.
+ - Tensionamento: una leggera nebulizzazione d'acqua; lasciare asciugare
+   il tronco fermato con spilli o pesi sulla tavola piana, altrimenti la
+   carta che si ritira lo svergola.
+ - Stabilizzatore e deriva: rivestire entrambe le facce, perche' tensioni
+   uguali sulle due facce non incurvano i telai sottili.
+ - Film: va bene solo un film che si fissi senza calore (adesivo a freddo
+   o incollato con colla stick). I film adesivi trasparenti pesano anche
+   60 g/m^2: 0.12 m^2 significano 7 g in piu' e quindi un carico alare di
+   circa 16 g/dm^2. Il film termoretraibile richiederebbe i pezzi in PETG
+   (rammollisce verso gli 80 C), con il ferro al minimo e una prova su
+   un ritaglio.
+
+12. ZAVORRA, BARICENTRO E MONTAGGIO DELL'ALA
+--------------------------------------------
+1) Montare l'ala sulla sella: bordo d'attacco a 2 mm dal bordo anteriore
+   della sella, mezzeria sulla fusoliera. Fissarla con due elastici
+   incrociati a X, ciascuno dal piolo anteriore a quello posteriore
+   passando sopra l'ala, con l'occhiello nella gola del piolo (a 4 mm
+   dall'estremita'). In un urto l'ala si sgancia invece di rompersi.
+2) Segnare sotto l'ala, a destra e a sinistra della fusoliera, il punto a
+   39 mm dal bordo d'attacco di radice (152 mm dalla punta del muso).
+3) Sostenere il modello con due dita su quei segni e versare i pallini di
+   piombo nella finestra del muso (chiusa da un lato con nastro adesivo)
+   finche' il modello resta orizzontale. Previsti circa 16.5 g; la
+   finestra ne contiene fino a circa 25.
+4) Bloccare i pallini con colla vinilica o epossidica e chiudere la
+   finestra con nastro anche sull'altro lato. Le correzioni successive si
+   fanno con plastilina sul muso.
+5) Lavarsi le mani dopo aver maneggiato il piombo.
+
+13. COLLAUDO E CENTRAGGIO IN VOLO
+---------------------------------
+Su un prato, senza vento o con vento debole, lontano da persone.
+1) Planata di prova: tenere il modello sotto il baricentro e lanciarlo
+   con le ali orizzontali e il muso leggermente in basso, alla velocita'
+   di un passo svelto (5 m/s). Atteso: planata dritta e regolare di
+   10-15 m.
+   - Picchia (scende ripido e veloce): spessore da 0.6 mm sotto il bordo
+     d'attacco dell'ala (decalage +0.34 gradi; con 1.0 mm +0.57 gradi),
+     oppure togliere un poco di plastilina dal muso.
+   - Cabra e stalla (sale, rallenta, cade di muso e riparte, "a
+     onde"): spessore sotto il bordo d'uscita dell'ala, oppure
+     aggiungere plastilina sul muso.
+   Ricordare il rapporto del paragrafo 5.3: 1 mm di baricentro vale circa
+   0.3 gradi di decalage.
+2) Virata: per non perdere il modello conviene un ampio cerchio
+   (diametro 20-30 m). Si ottiene con una linguetta di nastro adesivo o
+   di cartoncino incollata sul bordo d'uscita della deriva e piegata di
+   10-15 gradi verso il lato della virata, oppure con 0.2-0.5 g di
+   plastilina sull'estremita' dell'ala interna alla virata.
+3) Lanci piu' energici, aumentando gradualmente: lanciare con il modello
+   inclinato di 30-45 gradi verso il lato della virata e il muso alzato di
+   circa 30 gradi. Il modello sale in spirale e passa alla planata. Se a
+   velocita' alta tende a fare la "gobba" o il looping, inclinarlo di piu'
+   al lancio; se il difetto rimane, ridurre il decalage di uno spessore.
+4) Prima di ogni sessione controllare che le ali non siano svergolate:
+   traguardando dal bordo d'attacco, le estremita' dei due tronchi esterni
+   devono apparire parallele al tronco centrale.
+
+14. VERIFICHE ESEGUITE
+----------------------
+- Modello: tutti i 13 pezzi sono solidi chiusi (STL stagni, un solo
+  corpo ciascuno). OpenSCAD 2021.01 non segnala avvisi per nessun pezzo
+  ne' per l'assieme.
+- Assieme (stesse trasformazioni del file .scad): nessuna compenetrazione
+  fra tronchi, baionette, linguetta e trave, pioli, sella, stabilizzatore
+  e deriva (volumi d'intersezione inferiori a 0.001 cm^3, cioe' solo
+  contatti). Le facce di giunzione dei tronchi combaciano con gioco nullo.
+- G-code (tutti e tre): M862.3 P "MK3S" e M862.1 P0.4 in testa;
+  estrusioni entro X 0-246.4, Y -3.0-206.5 (Y = -3 e' la linea di spurgo
+  standard); quote massime 8.0, 8.0 e 12.0 mm.
+- Tutti i punti di estrusione dei 18 oggetti ricadono, strato per
+  strato, dentro la sezione del solido di progetto (tolleranza 0.25 mm):
+  zero punti fuori su circa 170 000 controllati.
+- Tasche delle baionette libere in tutti gli strati: luce misurata fra i
+  cordoni 2.70 mm in tutte e quattro le tasche (progetto 2.70).
+- Cavita' della trave all'altezza del fondo della linguetta: luce minima
+  4.22 mm (linguetta 4.0).
+- Pareti della trave stampate con un solo cordone; dorso e ventre di 3
+  strati (immagine AP60_piatti_e_sezioni_gcode.png).
+- I tre 3MF del kit, riaperti con PrusaSlicer 2.7.2 senza altri file,
+  rigenerano G-code con movimenti identici a quelli forniti (89 841,
+  99 565 e 76 275 comandi G1 nella v1.2).
+- Pioli e deriva (v1.2): STL stagni, un solo corpo. Sezione della deriva
+  a meta' spessore: 4 vani chiusi (1 solo nella v1.1, con la diagonale
+  appesa al traverso). Nei G-code: nella gola del piolo i cordoni
+  occupano 2.2 mm (3.4 fuori dalla gola) negli strati intermedi e
+  mancano negli strati 0.2-0.4 e 3.2-3.4, come da progetto; la deriva e'
+  un'unica regione estrusa con i 4 vani. Tutte le estrusioni dei piatti
+  2 e 3 restano dentro la sagoma dei pezzi.
+- Dima di coda (v1.1), provata nell'assieme con trave, stabilizzatore,
+  deriva e squadrette: nessuna compenetrazione; gioco normale fra trave
+  e culla 0.15 mm; bordi d'uscita di stabilizzatore e deriva a contatto
+  della battuta; fianchi della deriva a 0.15 mm dalle guance; estremita'
+  dello stabilizzatore a 0.3 mm dai riscontri. Nel G-code del piatto 4:
+  zero punti fuori sagoma su circa 10 000 controllati, luce della
+  forcella 1.90 mm in tutti i 100 strati, luce fra i riscontri 200.6 mm.
+- Il G-code NON e' stato provato fisicamente e il modello NON e' ancora
+  stato collaudato in volo: le prestazioni del paragrafo 4 sono stime.
+
+15. AVVERTENZE
+--------------
+- Primo strato: le centine poggiano sul piede da 2 mm. Pulire la lamiera
+  con alcool isopropilico e controllare il Live Z. Se le centine si
+  staccano, aprire il 3MF e aggiungere un brim esterno di 3 mm.
+- Le centine sono spesse 1.0 mm: stampare con il ventilatore attivo come
+  da profilo e non ridurre la temperatura.
+- Le tasche e la cavita' della trave hanno giochi di 0.1-0.15 mm per lato:
+  se la stampante sovraestrude, carteggiare baionette e linguetta invece
+  di forzarle.
+- La trave ha pareti di 0.5 mm: non stringerla fra le dita, si impugna il
+  modello sotto l'ala (dove la fusoliera e' alta 25 mm).
+- Il profilo ufficiale invia "M115 U3.13.2": con firmware piu' vecchio la
+  MK3S mostra un avviso, si puo' proseguire.
+- Mai lanciare verso le persone; non far volare il modello vicino a
+  strade o a linee elettriche.
+
+16. MODIFICHE RAPIDE (file .scad, OpenSCAD 2021.01 o successivo)
+---------------------------------------------------------------
+- t_rel, te_min, r_naso           profilo (spessore, b.u., raccordo)
+- c_r, c_t, b_c, b_o, Gam, xs     corde, lunghezze dei tronchi, diedro,
+                                  posizione del longherone
+- passo, t_cen, t_end, fl_w, fl_h centine e piede
+- cen_sup, cen_inf, k_d, s_d, a_min, a_max   alleggerimenti a rombo
+- d_le, d_te                      bordi pieni (frazione di corda)
+- t_w, b_fc, t_fc, b_f0, t_f0, b_f1, t_f1    longherone
+- t_j, h_j, L_a, g_j, L_p         baionette e tasche
+- s_fus, X_LE, i_w, Z_LE          fusoliera, posizione e calettamento
+                                  dell'ala (i_w = decalage)
+- X_t0, L_t, sez0, sez1, p_t, p_tb   trave di coda
+- b_st, c_st, t_st, w_st, w_sd    stabilizzatore; t_der, t_bd deriva
+- peg, peg_h, L_peg, g_pz, w_pz, e_pz   pioli, loro fori e gola per
+                                  l'elastico (profondita', larghezza,
+                                  distanza dall'estremita')
+- testo                           scritta sul fianco
+- t_df, Z_db, g_dc, L_dc, b_dc, g_dd, s_dg, L_dg, Z_dg, g_dl, L_dl
+                                  dima di coda (battuta, culla, forcella,
+                                  riscontri laterali e relativi giochi)
+- parte = "tronco_centrale" | "tronco_sinistro" | "tronco_destro" |
+          "baionetta" | "fusoliera_anteriore" | "trave_di_coda" |
+          "sella" | "stabilizzatore" | "deriva" | "squadretta" |
+          "piolo" | "spessore_06" | "spessore_10" | "dima_coda" |
+          "assieme" | "assieme_dima" (coda montata nella dima)
+La dima prende le misure dai parametri della trave, dello stabilizzatore
+e della deriva: se si cambiano quelli, va riesportata anche la dima.
+Nota: il modulo tronco_esterno() modella il tronco SINISTRO (radice a
+X = 0, estremita' a X = +200, bordo d'attacco verso Y = 0: montato con il
+bordo d'attacco in avanti, l'estremita' va a sinistra); il destro e' il
+suo speculare.
+Se si cambia Gam bisogna ristampare anche le baionette. Se si cambia i_w
+cambia il bordo superiore della fusoliera sotto la sella. Dopo ogni
+modifica: esportare il pezzo in STL, sostituirlo nel 3MF (tasto destro >
+Sostituisci con STL) e riesportare il G-code.
+
+17. FILE DEL KIT
+----------------
+  LEGGIMI_Aliante_AP60_ITIS_Majorana.txt    questo file
+  Aliante_AP60_ITIS_Majorana.scad           modello parametrico
+  STL/AP60_*.stl                            13 pezzi, gia' orientati
+                                            per la stampa
+  AP60_Piatto1_Tronchi_esterni.3mf
+  AP60_Piatto2_Tronco_centrale_e_impennaggi.3mf
+  AP60_Piatto3_Fusoliera_e_deriva.3mf       progetti PrusaSlicer con
+                                            disposizione e impostazioni
+  AP60_Piatto1_Tronchi_esterni_0.2mm_PLA_MK3S_2h4m45s.gcode
+  AP60_Piatto2_Tronco_centrale_e_impennaggi_0.2mm_PLA_MK3S_2h17m28s.gcode
+  AP60_Piatto3_Fusoliera_e_deriva_0.2mm_PLA_MK3S_1h56m2s.gcode
+  AP60_tavola_quotata.png                   pianta, fronte, fianco, dati
+  AP60_assieme_3D.png                       viste 3D della struttura
+  AP60_profilo_polari_prestazioni.png       profilo PC-8, polari,
+                                            confronto fra profili, odografa
+  AP60_piatti_e_sezioni_gcode.png           i tre piatti e sezioni
+                                            ricostruite dai cordoni
+  Novita' della v1.1:
+  STL/AP60_dima_coda.stl                    dima di coda, orientata per
+                                            la stampa
+  AP60_Piatto4_Dima_di_coda.3mf
+  AP60_Piatto4_Dima_di_coda_0.2mm_PLA_MK3S_2h1m8s.gcode
+  AP60_dima_coda.png                        la dima e la dima in uso
+  STL_assieme/AP60_aliante_montato_struttura.stl   aliante montato, solo
+  STL_assieme/AP60_aliante_montato_completo.stl    pezzi stampati / con
+                                            rivestimento, zavorra ed
+                                            elastici (non stampabili:
+                                            solo visualizzazione)
+  Novita' della v1.2:
+  AP60_modifiche_v1.2.png                   gola dei pioli e telaio
+                                            della deriva, v1.1 e v1.2
